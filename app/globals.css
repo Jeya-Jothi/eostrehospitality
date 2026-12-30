@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@theme {
+  --color-cream: #f6f1e7;
+  --color-brown: #35251c;
+  --color-plum: #6b2d5c;
+  --color-blue: #2c5777;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+}
+body { background: var(--color-cream); color: var(--color-brown); font-family: var(--font-sans); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
