@@ -1,7 +1,9 @@
 import Image from "next/image";
 import BookLinks from "../components/BookLinks";
 import { hotels, rows } from "./data";
+import Footer from "../components/Footer";
 import Header from "../components/Header";
+import Reservations from "../components/Reservations";
 
 const SITE = "https://www.eostrehospitality.com";
 const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
@@ -195,30 +197,11 @@ export default function Home() {
             </a>
           </div>
         </section>
+
+        <Reservations />
       </main>
 
-      <footer className="bg-brown pt-14 pb-28 text-cream sm:pb-14">
-        <div className={wrap}>
-          <h2 className={h2}>Need help choosing?</h2>
-          <div className="mt-4 flex flex-wrap gap-x-6 underline">
-            <a className="py-3" href="https://wa.me/919358865858">
-              WhatsApp us
-            </a>
-            <a className="py-3" href="tel:+919358865858">
-              +91 93588 65858
-            </a>
-            <a className="py-3" href={`${SITE}/reserve`}>
-              Enquiry form
-            </a>
-            <a className="py-3" href={`${SITE}/privacy`}>
-              Privacy policy
-            </a>
-          </div>
-          <p className="mt-6 text-sm">
-            © 2026 Eostre Hospitality LLP, Mount Abu, Rajasthan
-          </p>
-        </div>
-      </footer>
+      <Footer />
 
       <details className="fixed inset-x-0 bottom-0 z-30 border-t border-brown/20 bg-cream p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
         <summary className={`${button} cursor-pointer list-none bg-brown`}>
