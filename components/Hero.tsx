@@ -8,12 +8,70 @@ const SITE = "https://www.eostrehospitality.com";
 
 // How far down the photo the sky ends, as a fraction.
 const HORIZON = 0.45;
-// [left, top, size], as percentages of the sky.
-const STARS = Array.from({ length: 36 }, (_, i) => [
-  (i * 37 + 7) % 100,
-  (i * 53 + 3) % 62,
-  i % 5 === 0 ? 3 : 2,
-]);
+
+type Star = {
+  x: number;
+  y: number;
+  size: number;
+  opacity: number;
+  twinkle: boolean;
+  duration: number;
+  delay: number;
+  bright: boolean;
+  desktopOnly: boolean;
+};
+
+type ShootingStar = {
+  id: number;
+  x: number;
+  y: number;
+  angle: number;
+  distance: number;
+  duration: number;
+};
+
+function createStars(seed: number, count: number): Star[] {
+  let state = seed;
+  const random = () => {
+    state = (state * 16807) % 2147483647;
+    return (state - 1) / 2147483646;
+  };
+
+  return Array.from({ length: count }, (_, index) => {
+    const desktopOnly = index >= 30;
+    const bright = desktopOnly && index % 18 === 0;
+    const medium = desktopOnly && !bright && index % 9 === 0;
+    const size = desktopOnly
+      ? bright
+        ? 2.4 + random() * 0.8
+        : medium
+          ? 1.4 + random() * 0.5
+          : 0.65 + random() * 0.9
+      : 0.55 + random() * 0.7;
+    const opacity = bright
+      ? 0.78 + random() * 0.17
+      : medium
+        ? 0.48 + random() * 0.2
+        : desktopOnly
+          ? 0.2 + random() * 0.36
+          : 0.18 + random() * 0.32;
+
+    return {
+      x: 2 + random() * 96,
+      y: 3 + random() * 53,
+      size,
+      opacity,
+      twinkle: random() < 0.72,
+      duration: 3.5 + random() * 5,
+      delay: random() * -8,
+      bright,
+      desktopOnly,
+    };
+  });
+}
+
+// Generate the same star field during server rendering and hydration.
+const STARS = createStars(739391, 84);
 
 // Soft cloud shapes as a transparency mask. The noise wraps left to right, so it tiles with no seam.
 function cloudMask(seed: number, cells: number, from: number) {
@@ -153,11 +211,60 @@ export default function Hero() {
   const current = moods[mood];
   const night = mood === "night";
   const [masks, setMasks] = useState<string[]>([]);
+  const [shootingStar, setShootingStar] = useState<ShootingStar | null>(null);
 
   useEffect(
     () => setMasks(CLOUDS.map((c) => cloudMask(c.seed, c.cells, c.from))),
     [],
   );
+
+  useEffect(() => {
+    if (!night) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    let nextTimeout: ReturnType<typeof setTimeout> | undefined;
+    let hideTimeout: ReturnType<typeof setTimeout> | undefined;
+    let id = 0;
+
+    const clearTimers = () => {
+      clearTimeout(nextTimeout);
+      clearTimeout(hideTimeout);
+    };
+
+    const schedule = (delay: number) => {
+      clearTimeout(nextTimeout);
+      nextTimeout = setTimeout(show, delay);
+    };
+
+    const show = () => {
+      if (reducedMotion.matches) return;
+      setShootingStar({
+        id: id++,
+        x: 5 + Math.random() * 50,
+        y: 4 + Math.random() * 28,
+        angle: 18 + Math.random() * 20,
+        distance: 100 + Math.random() * 80,
+        duration: 650 + Math.random() * 300,
+      });
+      hideTimeout = setTimeout(() => setShootingStar(null), 1000);
+      schedule(8000 + Math.random() * 16000);
+    };
+
+    const syncMotionPreference = () => {
+      clearTimers();
+      setShootingStar(null);
+      if (!reducedMotion.matches) schedule(3500 + Math.random() * 9000);
+    };
+
+    syncMotionPreference();
+    reducedMotion.addEventListener("change", syncMotionPreference);
+    return () => {
+      clearTimers();
+      reducedMotion.removeEventListener("change", syncMotionPreference);
+    };
+  }, [night]);
 
   return (
     <section
@@ -203,18 +310,42 @@ export default function Hero() {
           <div
             className={`absolute inset-0 ${fade} ${night ? "opacity-100" : "opacity-0"}`}
           >
-            {STARS.map(([x, y, size], i) => (
+            {STARS.map((star, i) => (
               <span
                 key={i}
-                className="absolute rounded-full bg-white"
+                className={[
+                  styles.star,
+                  star.desktopOnly ? styles.desktopStar : "",
+                  star.twinkle ? styles.twinkle : "",
+                  star.bright ? styles.brightStar : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
                 style={{
-                  left: `${x}%`,
-                  top: `${y}%`,
-                  width: size,
-                  height: size,
-                }}
+                  left: `${star.x}%`,
+                  top: `${star.y}%`,
+                  width: `${star.size}px`,
+                  height: `${star.size}px`,
+                  "--star-opacity": star.opacity,
+                  "--star-dim-opacity": star.opacity * 0.55,
+                  "--twinkle-duration": `${star.duration}s`,
+                  "--twinkle-delay": `${star.delay}s`,
+                } as CSSProperties}
               />
             ))}
+            {night && shootingStar && (
+              <span
+                key={shootingStar.id}
+                className={styles.shootingStar}
+                style={{
+                  left: `${shootingStar.x}%`,
+                  top: `${shootingStar.y}%`,
+                  "--shoot-angle": `${shootingStar.angle}deg`,
+                  "--shoot-distance": `${shootingStar.distance}px`,
+                  "--shoot-duration": `${shootingStar.duration}ms`,
+                } as CSSProperties}
+              />
+            )}
           </div>
           <div
             className={`absolute inset-0 ${fade}`}

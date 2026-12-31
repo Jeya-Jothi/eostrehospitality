@@ -27,6 +27,38 @@
   overflow: hidden;
   mask-image: linear-gradient(to bottom, #000 70%, transparent);
 }
+.star {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--star-opacity);
+  box-shadow: 0 0 2px rgb(213 229 255 / 35%);
+}
+.desktopStar {
+  display: none;
+}
+.brightStar {
+  box-shadow:
+    0 0 4px 1px rgb(213 229 255 / 55%),
+    0 0 10px rgb(213 229 255 / 40%);
+}
+.shootingStar {
+  position: absolute;
+  display: block;
+  width: clamp(4rem, 12vw, 8rem);
+  height: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(210 228 255 / 45%) 55%,
+    rgb(255 255 255 / 95%)
+  );
+  filter: drop-shadow(0 0 3px rgb(220 235 255 / 75%));
+  opacity: 0;
+  transform-origin: left center;
+}
 /* The cloud shape is a mask, so each mood only has to change the colour. */
 .layer {
   position: absolute;
@@ -38,6 +70,13 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .twinkle {
+    animation: twinkle var(--twinkle-duration) ease-in-out var(--twinkle-delay)
+      infinite;
+  }
+  .shootingStar {
+    animation: shoot var(--shoot-duration) ease-out forwards;
+  }
   .layer {
     animation: drift var(--time) linear infinite;
     will-change: transform;
@@ -49,6 +88,11 @@
 @media (prefers-reduced-motion: reduce) {
   .layer {
     transition: none;
+  }
+}
+@media (min-width: 640px) {
+  .desktopStar {
+    display: block;
   }
 }
 
@@ -83,5 +127,31 @@
   from {
     opacity: 0;
     transform: translateY(14px);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--star-opacity);
+    transform: scale(1);
+  }
+  50% {
+    opacity: var(--star-dim-opacity);
+    transform: scale(0.82);
+  }
+}
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--shoot-angle)) translateX(0) scaleX(0.35);
+  }
+  12% {
+    opacity: 1;
+    transform: rotate(var(--shoot-angle)) translateX(0) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--shoot-angle)) translateX(var(--shoot-distance))
+      scaleX(0.45);
   }
 }
