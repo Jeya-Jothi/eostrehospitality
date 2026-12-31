@@ -4,6 +4,7 @@ import { hotels, rows } from "./data";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Reservations from "../components/Reservations";
+import Story from "../components/Story";
 
 const SITE = "https://www.eostrehospitality.com";
 const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
@@ -12,18 +13,6 @@ const h2 = "font-serif text-4xl font-semibold leading-tight sm:text-5xl";
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.2em]";
 const button =
   "flex min-h-12 items-center justify-center rounded-sm px-5 text-center text-sm font-semibold text-cream";
-
-const reasons = [
-  [
-    "Direct rates",
-    "Book with us and you pay what the room costs, with no platform margin.",
-  ],
-  [
-    "Personally confirmed",
-    "A real person checks availability and calls you back.",
-  ],
-  ["Local by default", "Drivers, guides and kitchens we use ourselves."],
-];
 
 export default function Home() {
   return (
@@ -147,31 +136,7 @@ export default function Home() {
           </table>
         </section>
 
-        <section className="border-t border-brown/15">
-          <div className={`${section} grid gap-10 sm:grid-cols-2`}>
-            <div>
-              <p className={eyebrow}>Eostre Hospitality</p>
-              <h2 className={`${h2} mt-2`}>Small houses, kept properly</h2>
-              <p className="mt-4 max-w-prose leading-relaxed">
-                Hospitality, to us, is the quality of being expected: a room
-                made ready, a lamp left on. Both houses are family-run, with
-                rooms that are genuinely clean and service that is genuinely
-                warm.
-              </p>
-              <a href={`${SITE}/about`} className="inline-block py-3 underline">
-                Our story
-              </a>
-            </div>
-            <dl className="grid content-start gap-6">
-              {reasons.map(([title, body]) => (
-                <div key={title} className="border-t border-brown/20 pt-4">
-                  <dt className="font-serif text-2xl font-semibold">{title}</dt>
-                  <dd>{body}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+        <Story />
 
         <section className="relative flex min-h-[26rem] items-end bg-brown text-cream">
           <Image
