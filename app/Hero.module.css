@@ -1,0 +1,87 @@
+.hero {
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
+}
+
+/* A box with the photo's shape that covers the hero, like object-fit: cover. */
+.stage {
+  container-type: size;
+}
+.photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * 1800 / 1335));
+  aspect-ratio: 1800 / 1335;
+  translate: -50% -50%;
+}
+
+/* From the top of the hero down to the photo's horizon, whatever the crop. */
+.sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: max(
+    12rem,
+    calc(50cqh - (0.5 - var(--horizon)) * max(100cqh, 100cqw * 1335 / 1800))
+  );
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+/* The cloud shape is a mask, so each mood only has to change the colour. */
+.layer {
+  position: absolute;
+  left: 0;
+  width: calc(100% + var(--tile));
+  mask-repeat: repeat-x;
+  mask-size: var(--tile) 100%;
+  transition: background-color 1.5s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .layer {
+    animation: drift var(--time) linear infinite;
+    will-change: transform;
+  }
+  .enter {
+    animation: rise 0.9s ease-out var(--delay) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transition: none;
+  }
+}
+
+/* Short screens, such as a phone on its side. */
+@media (max-height: 600px) {
+  .copy {
+    padding-top: 4.5rem;
+  }
+  .copy h1 {
+    font-size: 2.25rem;
+  }
+  .copy .lead {
+    margin-top: 0.5rem;
+  }
+  .copy .action {
+    margin-top: 0.75rem;
+  }
+}
+@media (max-height: 600px) and (min-width: 640px) {
+  .copy {
+    padding-bottom: 1rem;
+  }
+}
+
+/* Moving exactly one tile makes the loop seamless. */
+@keyframes drift {
+  to {
+    transform: translateX(calc(-1 * var(--tile)));
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}

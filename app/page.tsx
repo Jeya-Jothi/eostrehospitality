@@ -4,10 +4,10 @@ import { hotels, rows } from "./data";
 import Destination from "../components/Destination";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
+import Hero from "../components/Hero";
 import Reservations from "../components/Reservations";
 import Story from "../components/Story";
 
-const SITE = "https://www.eostrehospitality.com";
 const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
 const section = `${wrap} py-14 sm:py-20`;
 const h2 = "font-serif text-4xl font-semibold leading-tight sm:text-5xl";
@@ -21,33 +21,7 @@ export default function Home() {
       <Header />
 
       <main>
-        <section className="relative flex min-h-[32rem] items-end bg-brown text-cream sm:min-h-[40rem]">
-          <Image
-            src={`${SITE}/images/jodhpur/hero.jpg`}
-            alt="The Aravalli hills above Mount Abu at golden hour"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10" />
-          <div className={`${wrap} relative w-full py-10 sm:py-16`}>
-            <p className={eyebrow}>Mount Abu · India</p>
-            <h1 className="mt-3 font-serif text-5xl font-semibold leading-none sm:text-7xl">
-              Two houses in the hills
-            </h1>
-            <p className="mt-4 max-w-md">
-              A small collection of boutique hotels, run by one family, high in
-              the Aravalli hills.
-            </p>
-            <a
-              href="#hotels"
-              className="mt-6 inline-flex min-h-12 items-center rounded-sm bg-cream px-6 text-sm font-semibold text-brown"
-            >
-              Check availability
-            </a>
-          </div>
-        </section>
+        <Hero />
 
         <section id="hotels" aria-labelledby="hotels-title" className={section}>
           <p className={eyebrow}>The collection</p>
@@ -145,15 +119,6 @@ export default function Home() {
       </main>
 
       <Footer />
-
-      <details className="fixed inset-x-0 bottom-0 z-30 border-t border-brown/20 bg-cream p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
-        <summary className={`${button} cursor-pointer list-none bg-brown`}>
-          Check availability
-        </summary>
-        <div className="pt-3">
-          <BookLinks />
-        </div>
-      </details>
     </>
   );
 }
