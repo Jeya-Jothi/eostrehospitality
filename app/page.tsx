@@ -1,6 +1,7 @@
 import Image from "next/image";
 import BookLinks from "../components/BookLinks";
 import { hotels, rows } from "./data";
+import Destination from "../components/Destination";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Reservations from "../components/Reservations";
@@ -138,30 +139,7 @@ export default function Home() {
 
         <Story />
 
-        <section className="relative flex min-h-[26rem] items-end bg-brown text-cream">
-          <Image
-            src={`${SITE}/images/plum/exterior-44.jpg`}
-            alt="Mount Abu at night, lights across the hillside"
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-black/20" />
-          <div className={`${wrap} relative w-full py-10 sm:py-14`}>
-            <p className={eyebrow}>The destination</p>
-            <h2 className={`${h2} mt-2`}>Mount Abu, after everyone leaves</h2>
-            <p className="mt-3 max-w-prose">
-              The town sits at 1,220 metres in the Aravallis, cool when the
-              desert below is not.
-            </p>
-            <a
-              href={`${SITE}/destination`}
-              className="inline-block py-3 underline"
-            >
-              Explore Mount Abu
-            </a>
-          </div>
-        </section>
+        <Destination />
 
         <Reservations />
       </main>
