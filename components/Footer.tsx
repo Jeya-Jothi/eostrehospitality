@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 const SITE = "https://www.eostrehospitality.com";
 
 const columns = [
@@ -28,6 +30,66 @@ const columns = [
   },
 ];
 
+// Each ridge starts and ends at the same height, so the loop has no jump.
+const layers = [
+  {
+    name: "hill-back",
+    fill: "#453126",
+    line: 0.25,
+    ridge:
+      "M0 30 C40 30 90 46 130 46 C170 46 185 10 230 10 C280 10 315 30 360 30",
+  },
+  {
+    name: "hill-middle",
+    fill: "#3e2b21",
+    line: 0.45,
+    ridge:
+      "M0 52 C35 52 65 28 100 28 C135 28 150 54 190 54 C230 54 240 34 280 34 C315 34 325 52 360 52",
+  },
+  {
+    name: "hill-front",
+    fill: "#2d1f17",
+    line: 0.85,
+    ridge:
+      "M0 72 C20 72 30 58 50 58 C70 58 80 74 100 74 C128 74 142 52 170 52 C194 52 206 76 230 76 C254 76 266 62 290 62 C318 62 332 72 360 72",
+  },
+];
+
+// Both sit exactly on the front ridge.
+const houses = [
+  [50, 58],
+  [170, 52],
+  [290, 62],
+];
+const lamps = [
+  [100, 74, 14, -9],
+  [230, 76, 12, -3],
+];
+
+function Lamp({
+  x,
+  y,
+  time,
+  delay,
+}: {
+  x: number;
+  y: number;
+  time: number;
+  delay: number;
+}) {
+  return (
+    <g
+      className="lamp"
+      fill="#f2b866"
+      stroke="none"
+      style={{ "--time": `${time}s`, "--delay": `${delay}s` } as CSSProperties}
+    >
+      <circle cx={x} cy={y} r="6" opacity="0.22" />
+      <circle cx={x} cy={y} r="2" />
+    </g>
+  );
+}
+
 export default function Footer() {
   return (
     <footer className="bg-brown pt-14 pb-28 text-cream sm:pb-8">
@@ -39,20 +101,53 @@ export default function Footer() {
 
         <svg
           aria-hidden="true"
-          viewBox="0 0 360 70"
-          className="mt-8 h-auto w-full max-w-md"
+          viewBox="0 0 360 90"
+          className="mt-8 block h-auto w-full"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.2"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path d="M2 58 C30 52 44 30 68 34 S104 55 128 40 S166 6 190 18 S222 46 246 36 S286 22 308 38 S340 56 358 54" />
-          <path
-            opacity=".5"
-            d="M2 66 C44 62 70 46 104 52 S160 68 204 50 S262 40 292 54 S336 66 358 64"
-          />
-          <path d="M184 30v-6l5-4 5 4v6z" />
+          {layers.map((layer) => (
+            <g key={layer.name} className={layer.name}>
+              {[-360, 0].map((offset) => (
+                <g key={offset} transform={`translate(${offset} 0)`}>
+                  <path
+                    d={`${layer.ridge} L361 90 L0 90 Z`}
+                    fill={layer.fill}
+                    stroke="none"
+                  />
+                  <path
+                    vectorEffect="non-scaling-stroke"
+                    d={layer.ridge}
+                    opacity={layer.line}
+                  />
+                  {layer.name === "hill-front" && (
+                    <>
+                      {houses.map(([x, y]) => (
+                        <path
+                          key={x}
+                          vectorEffect="non-scaling-stroke"
+                          fill={layer.fill}
+                          d={`M${x - 6} ${y}v-7l6-5 6 5v7z M${x - 1.5} ${y}v-4h3v4`}
+                        />
+                      ))}
+                      {lamps.map(([x, y, time, delay]) => (
+                        <g key={x}>
+                          <path
+                            vectorEffect="non-scaling-stroke"
+                            d={`M${x} ${y}v-10M${x - 2.5} ${y - 14}h5`}
+                          />
+                          <Lamp x={x} y={y - 12} time={time} delay={delay} />
+                        </g>
+                      ))}
+                    </>
+                  )}
+                </g>
+              ))}
+            </g>
+          ))}
         </svg>
 
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 border-t border-cream/25 pt-8 sm:grid-cols-3">

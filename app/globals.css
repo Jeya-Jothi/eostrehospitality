@@ -7,7 +7,57 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Figtree", system-ui, sans-serif;
 }
-body { background: var(--color-cream); color: var(--color-brown); font-family: var(--font-sans); }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+body {
+  background: var(--color-cream);
+  color: var(--color-brown);
+  font-family: var(--font-sans);
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hill-back {
+    animation: flow 90s linear infinite;
+  }
+  .hill-front {
+    animation: flow 60s linear infinite;
+  }
+  .lamp {
+    animation: lamp var(--time) ease-in-out var(--delay) infinite;
+  }
+}
+@keyframes flow {
+  to {
+    transform: translateX(360px);
+  }
+}
+@keyframes lamp {
+  0%,
+  40%,
+  100% {
+    opacity: 1;
+  }
+  60%,
+  80% {
+    opacity: 0.12;
+  }
+}
+.hill-back {
+  animation: flow 120s linear infinite;
+}
+.hill-middle {
+  animation: flow 90s linear infinite;
+}
+.hill-front {
+  animation: flow 60s linear infinite;
+}
