@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Reveal from "./Reveal";
 
 const SITE = "https://www.eostrehospitality.com";
 
@@ -94,10 +95,15 @@ export default function Footer() {
   return (
     <footer className="bg-brown pt-14 pb-28 text-cream sm:pb-8">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p className="max-w-lg font-serif text-4xl font-semibold leading-tight sm:text-5xl">
+        <Reveal
+          as="p"
+          className="max-w-lg font-serif text-4xl font-semibold leading-tight sm:text-5xl"
+        >
           We’ll leave a lamp on for you.
-        </p>
-        <p className="mt-3 font-serif text-xl">The Eostre family</p>
+        </Reveal>
+        <Reveal as="p" className="mt-3 font-serif text-xl" delay={0.1}>
+          The Eostre family
+        </Reveal>
 
         <svg
           aria-hidden="true"
@@ -151,8 +157,13 @@ export default function Footer() {
         </svg>
 
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 border-t border-cream/25 pt-8 sm:grid-cols-3">
-          {columns.map((column) => (
-            <nav key={column.title} aria-label={column.title}>
+          {columns.map((column, index) => (
+            <Reveal
+              as="nav"
+              key={column.title}
+              aria-label={column.title}
+              delay={index * 0.12}
+            >
               <h2 className="text-xs font-semibold uppercase tracking-[0.2em]">
                 {column.title}
               </h2>
@@ -168,7 +179,7 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
-            </nav>
+            </Reveal>
           ))}
         </div>
 

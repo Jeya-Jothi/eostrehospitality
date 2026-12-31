@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import Reveal from "./Reveal";
 
 const SITE = "https://www.eostrehospitality.com";
 
@@ -205,13 +206,15 @@ export default function Destination() {
       aria-labelledby="destination-title"
       className="relative flex min-h-[40rem] items-center overflow-hidden bg-brown py-28 text-cream lg:min-h-[52rem]"
     >
-      <Image
-        src={`${SITE}/images/plum/exterior-44.jpg`}
-        alt="Mount Abu at night, lights across the hillside"
-        fill
-        sizes="100vw"
-        className="object-cover"
-      />
+      <Reveal as="div" className="absolute inset-0">
+        <Image
+          src={`${SITE}/images/plum/exterior-44.jpg`}
+          alt="Mount Abu at night, lights across the hillside"
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+      </Reveal>
       <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/30" />
       <canvas
         ref={canvas}
@@ -219,7 +222,7 @@ export default function Destination() {
         className="pointer-events-none absolute inset-0 size-full motion-reduce:hidden"
       />
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div ref={copy} className="relative max-w-xl">
+        <Reveal as="div" ref={copy} className="relative max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em]">
             The destination
           </p>
@@ -239,7 +242,7 @@ export default function Destination() {
           >
             Explore Mount Abu
           </a>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

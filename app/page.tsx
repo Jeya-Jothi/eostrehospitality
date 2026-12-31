@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Reservations from "../components/Reservations";
+import Reveal from "../components/Reveal";
 import Story from "../components/Story";
 
 const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
@@ -24,13 +25,20 @@ export default function Home() {
         <Hero />
 
         <section id="hotels" aria-labelledby="hotels-title" className={section}>
-          <p className={eyebrow}>The collection</p>
-          <h2 id="hotels-title" className={`${h2} mt-2`}>
+          <Reveal as="p" className={eyebrow}>
+            The collection
+          </Reveal>
+          <Reveal as="h2" id="hotels-title" className={`${h2} mt-2`} delay={0.1}>
             Where you might stay
-          </h2>
+          </Reveal>
           <div className="mt-8 grid gap-10 sm:grid-cols-2 sm:gap-8">
-            {hotels.map((h) => (
-              <article key={h.name} className="flex flex-col">
+            {hotels.map((h, index) => (
+              <Reveal
+                as="article"
+                key={h.name}
+                className="flex flex-col"
+                delay={index * 0.12}
+              >
                 <div
                   className={`relative aspect-[4/3] border-b-4 bg-brown/10 ${h.border}`}
                 >
@@ -65,7 +73,7 @@ export default function Home() {
                 >
                   Explore {h.name}
                 </a>
-              </article>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -74,9 +82,9 @@ export default function Home() {
           aria-labelledby="compare-title"
           className={`${wrap} pb-14 sm:pb-20`}
         >
-          <h2 id="compare-title" className={h2}>
+          <Reveal as="h2" id="compare-title" className={h2}>
             Compare the two hotels
-          </h2>
+          </Reveal>
           <table className="mt-6 w-full table-fixed text-left text-sm sm:text-base">
             <thead className="sticky top-0 bg-cream">
               <tr>
@@ -91,8 +99,13 @@ export default function Home() {
                 ))}
               </tr>
             </thead>
-            {rows.map(([label, plum, jodhpur]) => (
-              <tbody key={label} className="border-b border-brown/20">
+            {rows.map(([label, plum, jodhpur], index) => (
+              <Reveal
+                as="tbody"
+                key={label}
+                className="border-b border-brown/20"
+                delay={index * 0.08}
+              >
                 <tr>
                   <th
                     colSpan={2}
@@ -106,7 +119,7 @@ export default function Home() {
                   <td className="py-1 pb-3 pr-3">{plum}</td>
                   <td className="py-1 pb-3">{jodhpur}</td>
                 </tr>
-              </tbody>
+              </Reveal>
             ))}
           </table>
         </section>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState, type FormEvent } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { hotels } from "../app/data";
+import Reveal from "./Reveal";
 
 type Field = "checkIn" | "checkOut";
 type Errors = Partial<Record<Field, string>>;
@@ -138,19 +139,25 @@ export default function Reservations() {
     >
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h2
+          <Reveal
+            as="h2"
             id="reservations-title"
             className="font-serif text-4xl font-semibold leading-tight sm:text-5xl"
           >
             Tell us about your trip
-          </h2>
-          <p className="mt-3 max-w-md leading-relaxed">
+          </Reveal>
+          <Reveal as="p" className="mt-3 max-w-md leading-relaxed" delay={0.1}>
             Share your dates, and let’s start planning your days in the hills.
-          </p>
+          </Reveal>
 
           <div className="mt-6 grid aspect-[4/3] auto-cols-fr grid-flow-col gap-2 overflow-hidden rounded-2xl">
-            {photos.map((h) => (
-              <figure key={h.name} className="relative bg-brown/10">
+            {photos.map((h, index) => (
+              <Reveal
+                as="figure"
+                key={h.name}
+                className="relative bg-brown/10"
+                delay={index * 0.1}
+              >
                 <Image
                   src={h.image}
                   alt={`${h.name} exterior`}
@@ -163,7 +170,7 @@ export default function Reservations() {
                 >
                   {h.name}
                 </figcaption>
-              </figure>
+              </Reveal>
             ))}
           </div>
 
@@ -186,7 +193,8 @@ export default function Reservations() {
           </div>
         </div>
 
-        <form
+        <Reveal
+          as="form"
           noValidate
           onSubmit={submit}
           className="grid content-start gap-5 self-start rounded-3xl border border-brown/10 bg-white/60 p-4 shadow-xl shadow-brown/10 sm:p-8"
@@ -300,7 +308,7 @@ export default function Reservations() {
             Our team confirms availability and rates. Sending a message doesn’t
             book a room.
           </p>
-        </form>
+        </Reveal>
       </div>
     </section>
   );
