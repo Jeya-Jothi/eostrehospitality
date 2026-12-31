@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import BookLinks from "./BookLinks";
 
 const SITE = "https://www.eostrehospitality.com";
@@ -47,6 +47,14 @@ const phone =
 
 export default function Header() {
   const menu = useRef<HTMLDialogElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const lock = (on: boolean) => {
     document.documentElement.style.overflow = on ? "hidden" : "";
@@ -68,49 +76,56 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-      <a href={SITE} className={logo}>
-        EOSTRE
-      </a>
-
-      <nav
-        aria-label="Main"
-        className="hidden gap-5 text-xs font-semibold uppercase tracking-[0.18em] lg:flex xl:gap-8"
+    <>
+      <header
+        className={`sticky top-0 z-40 border-b motion-safe:transition-[background-color,border-color,box-shadow,backdrop-filter] motion-safe:duration-500 ${scrolled ? "border-brown/15 bg-cream/75 shadow-sm backdrop-blur-md" : "border-transparent bg-cream"}`}
       >
-        {nav.map(([label, href]) => (
-          <a key={label} href={href} className="whitespace-nowrap py-3">
-            {label}
+        <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <a href={SITE} className={logo}>
+            EOSTRE
           </a>
-        ))}
-      </nav>
 
-      <div className="hidden items-center gap-1 lg:flex">
-        <a href={WHATSAPP} aria-label="Chat on WhatsApp" className={icon}>
-          <Icon d={chat} />
-        </a>
-        <a href={PHONE} aria-label="Call +91 93588 65858" className={icon}>
-          <Icon d={phone} />
-        </a>
-        <details>
-          <summary className="flex min-h-11 cursor-pointer list-none items-center whitespace-nowrap rounded-sm bg-brown px-4 text-sm font-semibold text-cream">
-            Check availability
-          </summary>
-          <div className="absolute right-8 z-20 mt-2 w-80 border border-brown/20 bg-cream p-3 shadow-lg">
-            <BookLinks />
+          <nav
+            aria-label="Main"
+            className="hidden gap-5 text-xs font-semibold uppercase tracking-[0.18em] lg:flex xl:gap-8"
+          >
+            {nav.map(([label, href]) => (
+              <a key={label} href={href} className="whitespace-nowrap py-3">
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden items-center gap-1 lg:flex">
+            <a href={WHATSAPP} aria-label="Chat on WhatsApp" className={icon}>
+              <Icon d={chat} />
+            </a>
+            <a href={PHONE} aria-label="Call +91 93588 65858" className={icon}>
+              <Icon d={phone} />
+            </a>
+            <details>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center whitespace-nowrap rounded-sm bg-brown px-4 text-sm font-semibold text-cream">
+                Check availability
+              </summary>
+              <div className="absolute right-8 z-20 mt-2 w-80 border border-brown/20 bg-cream p-3 shadow-lg">
+                <BookLinks />
+              </div>
+            </details>
           </div>
-        </details>
-      </div>
 
-      <button
-        type="button"
-        onClick={open}
-        aria-label="Open menu"
-        aria-haspopup="dialog"
-        className={`${icon} lg:hidden`}
-      >
-        <Icon d="M4 7h16M4 12h16M4 17h16" />
-      </button>
+          <button
+            type="button"
+            onClick={open}
+            aria-label="Open menu"
+            aria-haspopup="dialog"
+            className={`${icon} lg:hidden`}
+          >
+            <Icon d="M4 7h16M4 12h16M4 17h16" />
+          </button>
+        </div>
+      </header>
 
+      {/* Outside the header: backdrop blur would otherwise trap a full-screen child. */}
       <dialog
         ref={menu}
         aria-label="Menu"
@@ -174,6 +189,6 @@ export default function Header() {
           </a>
         </div>
       </dialog>
-    </header>
+    </>
   );
 }

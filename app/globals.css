@@ -25,8 +25,12 @@ html {
   outline-offset: 3px;
 }
 
+/* Footer hills. Without motion, everything stays still and the lamps stay lit. */
 @media (prefers-reduced-motion: no-preference) {
   .hill-back {
+    animation: flow 120s linear infinite;
+  }
+  .hill-middle {
     animation: flow 90s linear infinite;
   }
   .hill-front {
@@ -52,12 +56,14 @@ html {
     opacity: 0.12;
   }
 }
-.hill-back {
-  animation: flow 120s linear infinite;
+
+/* Sticky header: keep anchor targets, focused fields and table headings below it. */
+:root {
+  --header-height: 4.3125rem;
 }
-.hill-middle {
-  animation: flow 90s linear infinite;
+html {
+  scroll-padding-top: var(--header-height);
 }
-.hill-front {
-  animation: flow 60s linear infinite;
+table thead {
+  top: var(--header-height);
 }
